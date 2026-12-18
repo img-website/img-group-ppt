@@ -398,15 +398,14 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 .in-img #bars button.now:after{background:#2F8CFF}
 .slide.d-bx,.slide.d-img{background:none}
 
-/* BoostronixX: the boostronixx.com look. Warm white, fire light from the corners, Bricolage Grotesque */
-@font-face{font-family:Brico;font-weight:800;src:url(fonts/bricolage-800.woff2) format("woff2");font-display:block}
+/* BoostronixX: the boostronixx.com look. Warm white, fire light from the corners, the main deck's fonts (Montserrat Black + Poppins) */
 :root{--bfire:linear-gradient(100deg,#F01E00,#FF6A00 58%,#FFB000);
   --bwall:radial-gradient(42% 60% at 104% -6%,rgba(255,106,0,.26),rgba(255,106,0,0) 70%),radial-gradient(40% 56% at -6% 106%,rgba(240,30,0,.17),rgba(240,30,0,0) 70%),radial-gradient(30% 42% at 66% 112%,rgba(255,176,0,.2),rgba(255,176,0,0) 70%),linear-gradient(#FFFFFF,#FFF6EF)}
 .in-bx #fire:before{inset:-20%;background:linear-gradient(112deg,transparent 36%,rgba(255,110,30,.07) 40%,rgba(255,110,30,.07) 47%,transparent 51%,transparent 54%,rgba(255,150,40,.05) 56%,rgba(255,150,40,.05) 60%,transparent 64%)}
 .bx{color:#0A0A0B}
-.bt,.bmega,.bmid{font-family:Brico,Pop,sans-serif;font-weight:800;font-synthesis:none}
+.bt,.bmega,.bmid{font-family:Mont,Pop,sans-serif;font-weight:900;font-style:normal;font-synthesis:none}
 .bt{letter-spacing:-.035em;line-height:.96}
-.bt .ln+.ln{background:var(--bfire);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em;width:max-content}
+.bt .ln+.ln{background:var(--bfire);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .16em 0;margin-bottom:-.16em;width:max-content}
 .bmega{display:block;font-size:156px;letter-spacing:-.04em;line-height:1}
 .bmega.hot b{color:color-mix(in srgb,#F01E00,#FFB000 var(--t))}
 .bmid{letter-spacing:-.035em;line-height:1.04}
@@ -437,7 +436,7 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 .bento{position:absolute;left:100px;right:100px;top:270px;bottom:70px;display:grid;grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
 .bk{position:relative;border-radius:36px;padding:28px 30px;text-align:left;color:#0A0A0B;background:linear-gradient(160deg,#fff,#FFF8F3);box-shadow:0 0 0 1px rgba(10,10,11,.05),0 30px 50px -30px rgba(110,30,0,.45);overflow:hidden;transition:transform .25s}
 .bk:hover{transform:translateY(-6px)}
-.bk strong{position:relative;display:block;font-family:Brico,Pop;font-weight:800;font-size:38px;letter-spacing:-.03em;line-height:1.02}
+.bk strong{position:relative;display:block;font-family:Pop,Arial,sans-serif;font-weight:700;font-size:38px;letter-spacing:-.03em;line-height:1.02}
 .bk span{position:relative;display:block;margin-top:10px;max-width:300px;font-size:20px;line-height:1.4;color:#45454B}
 .bk em{position:absolute;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;background:#0A0A0B;color:#fff;display:grid;place-items:center;font-size:24px}
 .bk .b3{position:absolute;right:16px;top:50%;height:66%;width:auto;transform:translateY(-50%)}
@@ -463,7 +462,7 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 .acr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:860px}
 .acr div{display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(10,10,11,.06),0 12px 24px -16px rgba(90,30,0,.4)}
 .acr div:last-child{grid-column:1/3;width:calc(50% - 6px)}
-.acr b{flex:none;width:78px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:Brico,Pop;font-size:24px;letter-spacing:.01em;color:#fff;background:var(--bfire)}
+.acr b{flex:none;width:78px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:Pop,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.01em;color:#fff;background:var(--bfire)}
 .acr span{font-weight:700;font-size:18.5px;line-height:1.3;letter-spacing:-.01em}
 .on .acr div{animation:pop .5s cubic-bezier(.2,1.4,.4,1) calc(1.15s + var(--n)*.1s) both}
 .flow4{list-style:none;display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:700;font-size:21px}
@@ -558,7 +557,7 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 .trio .r1.phone-f{--ph:676px}
 .rl{position:absolute;top:690px;width:300px;text-align:center}
 .rl.l0{left:8px}.rl.l1{left:316px}.rl.l2{left:628px}
-.rl strong{display:block;font-family:Brico,Pop;font-weight:800;font-size:31px;letter-spacing:-.02em}
+.rl strong{display:block;font-family:Pop,Arial,sans-serif;font-weight:700;font-size:31px;letter-spacing:-.02em}
 .rl span{display:block;margin-top:2px;font-size:19px;color:#45454B}
 
 /* 7 websites */
@@ -578,9 +577,9 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 .bplans .plan{position:relative;flex:1;height:540px;padding:34px 36px;border-radius:36px;background:linear-gradient(160deg,#fff,#FFF8F3);color:#0A0A0B;box-shadow:0 0 0 1px rgba(10,10,11,.05),0 34px 54px -32px rgba(110,30,0,.5)}
 .bplans .plan.hot{height:590px;padding-top:58px;background:#0A0A0B;color:#fff;box-shadow:0 40px 70px -30px rgba(120,30,0,.6)}
 .bplans .flag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:9px 28px;border-radius:24px;background:var(--bfire);color:#fff;font-weight:700;font-size:21px;white-space:nowrap}
-.bplans h3{font-family:Brico,Pop;font-weight:800;font-size:38px;letter-spacing:-.03em;line-height:1.1}
+.bplans h3{font-family:Pop,Arial,sans-serif;font-weight:700;font-size:38px;letter-spacing:-.03em;line-height:1.1}
 .bplans .price{display:flex;align-items:baseline;gap:10px;height:70px;margin:10px 0 18px;font-size:22px}
-.bplans .price strong{font-family:Brico,Pop;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:70px;color:#F01E00}
+.bplans .price strong{font-family:Mont,Pop,sans-serif;font-weight:900;font-style:normal;font-synthesis:none;font-size:56px;letter-spacing:-.04em;line-height:70px;color:#F01E00}
 .bplans .price .ask{font-size:36px;white-space:nowrap}
 .bplans .hot .price strong{color:#FF8A2B}
 .bplans ul{list-style:none;display:grid;gap:20px;padding-top:26px;border-top:2px solid rgba(10,10,11,.1)}
@@ -724,12 +723,12 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 /* BoostronixX 1 cover */
 .tall .s-bcover .stage{justify-content:space-between;align-items:stretch}
 .tall .bhead{text-align:left}
-.tall .bmega{font-size:150px}
+.tall .bmega{font-size:118px;white-space:nowrap}
 .tall .s-bcover .sub{width:auto;text-align:left;max-width:760px;font-size:32px}
 .tall .bhero{align-self:center;width:760px;height:700px}
 .tall .bhero .hero{left:80px;top:80px;width:600px}
 .tall .bp.p0{left:0;top:40px}.tall .bp.p1{left:470px;top:0}.tall .bp.p2{left:0;top:600px}.tall .bp.p3{left:500px;top:630px}
-.tall.short .bmega{font-size:120px}
+.tall.short .bmega{font-size:104px}
 .tall.short .bhero{height:500px;transform:scale(.72);transform-origin:50% 0}
 /* BoostronixX 2 bento */
 .tall .bento{align-self:stretch;flex:1;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr 1fr;gap:22px}
@@ -796,13 +795,13 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 /* the two contact slides */
 .tall .s-bcontact .rk{order:-1;height:430px;width:auto}
 .tall .s-bcontact .blogo{order:-2}
-.tall .s-bcontact .bt{font-size:92px;text-align:center}
+.tall .s-bcontact .bt{font-size:72px;text-align:center}
 .tall .s-bcontact .sub{width:auto}
 .tall .xcon{grid-template-columns:auto auto;justify-content:center;gap:18px 40px;width:auto}
 .tall .xcon a{font-size:31px}.tall .xcon a.s{font-size:25px}
 .tall .xbtns{flex-wrap:wrap;justify-content:center}
 .tall.short .s-bcontact .rk{height:280px}
-.tall.short .s-bcontact .bt{font-size:76px}
+.tall.short .s-bcontact .bt{font-size:64px}
 .tall.short .xcon a{font-size:27px}.tall.short .xcon a.s{font-size:22px}
 .tall.short .xbtns a,.tall.short .xbtns button{height:62px;font-size:22px}
 
@@ -820,3 +819,21 @@ html:has(.in-img),body.in-img{background:#F2F7FE}
 @keyframes halo{from{transform:scale(.9);opacity:.8}to{transform:scale(1.5);opacity:0}}
 @keyframes ring{0%{box-shadow:0 0 0 2px #4FDAF1,0 0 0 2px rgba(79,218,241,.6)}100%{box-shadow:0 0 0 2px #4FDAF1,0 0 0 16px rgba(79,218,241,0)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- BoostronixX sizes for Montserrat Black, the main deck's heading font (user, 2026-12-18) ---------- */
+body:not(.tall) .s-bcover .bmega{font-size:116px}
+body:not(.tall) .bhead{top:206px}
+body:not(.tall) .s-bcover .sub{top:596px}
+body:not(.tall) .rsay .bt{font-size:78px}
+body:not(.tall) .trio{left:650px}
+body:not(.tall) .trio .dev{--ph:630px}
+body:not(.tall) .trio .r1{left:302px}body:not(.tall) .trio .r2{left:607px}
+body:not(.tall) .trio .r1.phone-f{--ph:646px}
+body:not(.tall) .rl{top:664px;width:286px}
+body:not(.tall) .rl.l0{left:8px}body:not(.tall) .rl.l1{left:302px}body:not(.tall) .rl.l2{left:600px}
+body:not(.tall) .wsay .bt{font-size:72px}
+body:not(.tall) .s-bcontact .bt{font-size:88px;top:190px}
+body:not(.tall) .s-bcontact .sub{top:400px}
+/* phones: the website slide's text sat at the top-left corner (the generic .tall .bx .stage>* rule reset its position) */
+.tall .bx.s-web .stage>.wsay{left:50px;right:50px;top:96px;bottom:auto}
+.tall.short .bx.s-web .stage>.wsay{top:50px}

@@ -19,7 +19,7 @@ A presentation that runs in any browser, on a laptop or a phone. The group deck 
 | Home / End | First / last slide |
 | Drag with the mouse or a finger | The next slide follows your hand |
 
-Add `#3` to the link to open a slide directly, or `#bx-1`, `#img-1`, `#quto-1` for a company's slides. The deck animates on every computer, even when "animation effects" are switched off in Windows; add `?still` to the link for a version without motion. The Quto AI and IMG Global Infotech slides take their fonts (Fraunces, Instrument Sans, Sora, DM Sans) from Google Fonts, so open the deck online at least once.
+Add `#3` to the link to open a slide directly, or `#bx-1`, `#img-1`, `#quto-1` for a company's slides. The deck animates on every computer, even when "animation effects" are switched off in Windows; add `?still` to the link for a version without motion.
 
 ## Put it live on GitHub
 

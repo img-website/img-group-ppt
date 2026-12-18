@@ -1,17 +1,17 @@
 /* ==================== the IMG Global Infotech deck: apps and software ====================
    A cool, bright product studio: pale blue-grey sweep, devices and 3D things standing on it with real shadows.
-   IMG logo colours (blue, deep navy, a little gold), Sora headlines like the IMG website brochure, DM Sans for the words. */
+   IMG logo colours (blue, deep navy, a little gold), Montserrat Black headings and Poppins for the words: the main deck's fonts (user, 2026-12-18). */
 :root{--ig:linear-gradient(95deg,#0A6FD6,#009ACE 52%,#2EBBEA);--inavy:#062437;--itx:#4A5B70;
   --iwall:radial-gradient(60% 46% at 50% -6%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(36% 50% at 104% 8%,rgba(0,154,206,.16),rgba(0,154,206,0) 70%),
     radial-gradient(34% 46% at -4% 96%,rgba(10,111,214,.12),rgba(10,111,214,0) 70%),linear-gradient(#F7FAFC 0%,#EEF3F8 62%,#E2EAF2 100%)}
 .in-img #fire:before{display:block;inset:auto 0 0 0;height:34%;background:radial-gradient(60% 100% at 50% 100%,rgba(6,36,55,.07),rgba(6,36,55,0) 70%);-webkit-mask:none;mask:none}
 html:has(.in-img),body.in-img{background:#EEF3F8}
 .in-img #bars button.now:after{background:#009ACE}
-.im{color:var(--inavy);font-family:"DM Sans",Pop,Arial,sans-serif;font-weight:400}
+.im{color:var(--inavy);font-family:Pop,Arial,sans-serif;font-weight:500}
 .im .shade{background:rgba(6,36,55,.34)}
-.im .sub{font-family:"DM Sans",Pop,sans-serif;font-weight:400;color:var(--itx);letter-spacing:-.005em;line-height:1.45;text-wrap:pretty}
-.it{font-family:Sora,Pop,sans-serif;font-weight:700;font-synthesis:none;letter-spacing:-.045em;line-height:1.04}
-.it .ln:last-child{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;padding:0 .05em .08em 0;margin-bottom:-.08em}
+.im .sub{font-family:Pop,Arial,sans-serif;font-weight:500;color:var(--itx);letter-spacing:-.015em;line-height:1.45;text-wrap:pretty}
+.it{font-family:Mont,Pop,sans-serif;font-weight:900;font-style:normal;font-synthesis:none;letter-spacing:-.045em;line-height:1}
+.it .ln:last-child{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;padding:0 .06em .16em 0;margin-bottom:-.16em}
 .i3{display:block;filter:drop-shadow(0 20px 24px rgba(6,36,55,.2))}
 .ilogo{position:absolute;left:100px;top:62px;height:50px;width:auto}
 .ichips{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;max-width:760px}
@@ -54,7 +54,7 @@ html:has(.in-img),body.in-img{background:#EEF3F8}
 .stand .side{position:absolute;left:50%;bottom:12px;width:250px;height:64px;margin-left:-125px;border-radius:0 0 125px 125px/0 0 31px 31px;z-index:1;
   background:linear-gradient(90deg,#C9D5E1,#EEF3F7 28%,#FFFFFF 46%,#E8EEF4 70%,#C3CFDC)}
 .stand:after{content:"";position:absolute;left:50%;bottom:0;width:300px;height:44px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,36,55,.28),rgba(6,36,55,0));filter:blur(4px)}
-.pod strong{display:block;margin-top:14px;font-family:Sora,Pop,sans-serif;font-weight:600;font-size:25px;letter-spacing:-.03em;line-height:1.15}
+.pod strong{display:block;margin-top:14px;font-family:Pop,Arial,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.03em;line-height:1.15}
 .pod span{display:block;max-width:300px;margin:8px auto 0;font-size:18px;line-height:1.45;color:var(--itx)}
 .stack{position:absolute;left:100px;right:100px;bottom:52px;display:flex;align-items:center;justify-content:center;gap:10px}
 .stack small{margin-right:6px;font-weight:500;font-size:17px;color:#6A7A8E}
@@ -107,7 +107,7 @@ html:has(.in-img),body.in-img{background:#EEF3F8}
 .icard.c0{left:0;rotate:-3.5deg}.icard.c1{left:430px;top:14px;rotate:2.5deg}
 .icard:hover{transform:translateY(-6px)}
 .icard img{height:36px;width:auto;align-self:flex-start;margin-bottom:auto}
-.icard strong{font-family:Sora,Pop,sans-serif;font-weight:600;font-size:25px;letter-spacing:-.03em}
+.icard strong{font-family:Pop,Arial,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.03em}
 .icard span{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-weight:600;font-size:21px}
 .icard span .ic{color:#009ACE}
 .icard em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:14.5px;color:var(--itx)}
@@ -271,3 +271,11 @@ html:has(.in-img),body.in-img{background:#EEF3F8}
 .etoast{position:absolute;right:26px;top:18px;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:16px;background:#0B1F3A;color:#fff;font-size:15px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);z-index:3}
 .etoast .ic{width:32px;height:32px;padding:7px;border-radius:50%;background:#1DB954}
 .etoast b{display:block;font-size:17px}
+
+/* ---------- sizes for Montserrat Black, the main deck's heading font (user, 2026-12-18) ---------- */
+body:not(.tall) .s-iready .it{font-size:56px}
+body:not(.tall) .s-iyours .it{font-size:94px}
+body:not(.tall) .s-isoft .it{font-size:62px}
+/* small laptops: keep the "Built with" row clear of the slide controls */
+body:not(.tall) .shelf{top:252px}
+body:not(.tall) .stack{bottom:98px}

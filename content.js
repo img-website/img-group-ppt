@@ -31,7 +31,7 @@ window.DECK = {
       mail: 'growth@imgglobalinfotech.com', web: 'www.imgglobalinfotech.com' },
     { id: 'quto', name: 'Quto AI', logo: 'assets/logo-quto.png', what: 'AI agents',
       does: 'Calls, WhatsApp, chatbot and AI CRM',
-      people: [['', '+91 96806 21321'], ['', '+91 80581 00200']],
+      people: [['', '+91 96496 21321'], ['', '+91 80581 00200']],
       mail: 'growth@qutoai.com', web: 'www.qutoai.com' }
   ],
 

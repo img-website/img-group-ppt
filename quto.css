@@ -1,6 +1,6 @@
 /* ==================== the Quto AI deck, in the qutoai.com look ====================
    White paper with faint upright grid lines, the orb's cyan light from the left and amber from the right.
-   Fraunces bold headings (user asked for bold, 2026-12-18) with the cyan to orange gradient, Instrument Sans for the words. */
+   Headings in Montserrat Black with the cyan to orange gradient, Poppins for the words: the main deck's fonts (user, 2026-12-18). */
 :root{--qg:linear-gradient(90deg,#4FDAF1,#67B7E7 30%,#F79C09 70%,#E26B0B);--qline:linear-gradient(100deg,#4FDAF1,#CFEFF7 38%,#FCE3BC 64%,#F79C09);
   --qwall:radial-gradient(34% 58% at -4% 30%,rgba(79,218,241,.30),rgba(79,218,241,0) 70%),radial-gradient(36% 58% at 104% 76%,rgba(247,156,9,.22),rgba(247,156,9,0) 70%),
     radial-gradient(30% 36% at 96% -8%,rgba(103,183,231,.14),rgba(103,183,231,0) 70%),linear-gradient(175deg,#FFFFFF,#FBFCFD 60%,#FFFBF5)}
@@ -8,11 +8,11 @@
 html:has(.in-quto),body.in-quto{background:#FBFCFD}
 .in-quto #bars{background:rgba(2,2,2,.66)}
 .in-quto #bars button.now:after{background:#4FDAF1}
-.q{color:#020202;font-family:"Instrument Sans",Pop,Arial,sans-serif;font-weight:400}
+.q{color:#020202;font-family:Pop,Arial,sans-serif;font-weight:500}
 .q .shade{background:rgba(20,70,110,.3)}
-.q .sub{font-family:"Instrument Sans",Pop,sans-serif;font-weight:400;color:#5A5957;letter-spacing:-.005em;line-height:1.45;text-wrap:pretty}
-.qt,.qmega{font-family:Fraunces,Georgia,serif;font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 72;font-synthesis:none;letter-spacing:-.03em;line-height:1.02}
-.qt .ln:last-child{background:var(--qg);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;padding:0 .06em .1em 0;margin-bottom:-.1em}
+.q .sub{font-family:Pop,Arial,sans-serif;font-weight:500;color:#5A5957;letter-spacing:-.015em;line-height:1.45;text-wrap:pretty}
+.qt,.qmega{font-family:Mont,Pop,sans-serif;font-weight:900;font-style:normal;font-synthesis:none;letter-spacing:-.045em;line-height:1}
+.qt .ln:last-child{background:var(--qg);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;padding:0 .06em .16em 0;margin-bottom:-.16em}
 .q3{display:block;filter:drop-shadow(0 18px 22px rgba(10,60,100,.2))}
 /* a pill with a soft gradient edge, like the labels on qutoai.com */
 .qpill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;border-radius:30px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--qline) border-box;
@@ -30,7 +30,7 @@ html:has(.in-quto),body.in-quto{background:#FBFCFD}
 .qhead{position:absolute;left:96px;top:196px}
 .qhead .qpill{margin:0 0 30px 4px}
 .qmega{display:block;font-size:128px}
-.qans{margin-top:26px;font-family:Fraunces,Georgia,serif;font-weight:700;font-variation-settings:"opsz" 72;font-size:62px;letter-spacing:-.03em;line-height:1.1;clip-path:inset(0 100% 0 0)}
+.qans{margin-top:26px;font-family:Mont,Pop,sans-serif;font-weight:900;font-style:normal;font-synthesis:none;font-size:62px;letter-spacing:-.045em;line-height:1.1;clip-path:inset(0 100% 0 0)}
 .qans span{background:var(--qg);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .on .qans{animation:wipe 1s cubic-bezier(.6,0,.2,1) 2.05s forwards}
 .qglow{position:absolute;left:930px;top:120px;width:560px;height:700px;border-radius:50%;background:radial-gradient(closest-side at 35% 45%,rgba(79,218,241,.42),transparent),radial-gradient(closest-side at 70% 62%,rgba(247,156,9,.34),transparent);filter:blur(20px)}
@@ -71,7 +71,7 @@ html:has(.in-quto),body.in-quto{background:#FBFCFD}
 .qcard:hover{transform:translateY(-6px);box-shadow:0 40px 56px -34px rgba(20,70,110,.55)}
 .qcard .q3{position:absolute;right:20px;top:18px;height:150px;width:auto;max-width:190px;object-fit:contain}
 .qcard .qpill{position:absolute;left:28px;top:26px;font-size:15px;padding:6px 14px 6px 11px}
-.qcard strong{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:33px;letter-spacing:-.025em;line-height:1.05}
+.qcard strong{font-family:Pop,Arial,sans-serif;font-weight:700;font-size:33px;letter-spacing:-.03em;line-height:1.05}
 .qcard .d{margin-top:8px;font-size:18.5px;line-height:1.4;color:#5A5957;max-width:330px;text-wrap:pretty}
 .qcard em{display:flex;align-items:center;gap:8px;margin-top:14px;font-style:normal;font-weight:600;font-size:16px;color:#D9680B}
 .qcard em .ic{font-size:18px;transition:transform .25s}
@@ -147,7 +147,7 @@ html:has(.in-quto),body.in-quto{background:#FBFCFD}
 .fc-cal{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;height:100%}
 .fc-cal .day{width:96px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E6E9ED,0 10px 18px -10px rgba(20,40,60,.35);text-align:center}
 .fc-cal .day small{display:block;padding:5px 0;background:var(--qg);font-weight:700;font-size:14px;color:#020202}
-.fc-cal .day b{display:block;padding:4px 0 8px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:44px;line-height:1}
+.fc-cal .day b{display:block;padding:4px 0 8px;font-family:Mont,Pop,sans-serif;font-weight:900;font-style:normal;font-synthesis:none;font-size:44px;line-height:1}
 .fc-cal strong{display:block;font-weight:600;font-size:19px}
 .fc-cal span{display:block;font-size:15px;color:#6A6E75;margin-top:2px}
 .fc-cal em{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 11px;border-radius:12px;background:#E3F6EC;color:#14904F;font-style:normal;font-weight:600;font-size:13.5px}
@@ -161,7 +161,7 @@ html:has(.in-quto),body.in-quto{background:#FBFCFD}
   font-weight:600;font-size:13px;color:#14904F;white-space:nowrap}
 .won .ic{width:20px;height:20px;padding:4px;border-radius:50%;background:#22B573;color:#fff;stroke-width:3}
 .on .won{animation:pop .5s cubic-bezier(.2,1.4,.4,1) calc(1.3s + var(--n)*.15s) both}
-.ind strong{display:block;margin-top:22px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.08;min-height:60px}
+.ind strong{display:block;margin-top:22px;font-family:Pop,Arial,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1.08;min-height:60px}
 .ind .d{display:block;margin-top:8px;font-size:17.5px;line-height:1.42;color:#5A5957}
 
 /* 10 contact: the words on the paper, the numbers on a dark visor card */
@@ -273,7 +273,7 @@ html:has(.in-quto),body.in-quto{background:#FBFCFD}
 .tall.short .won{display:none}
 /* 10 contact */
 .tall .qend{width:auto;align-items:center;text-align:center;padding:0}
-.tall .qend .qt{font-size:92px}
+.tall .qend .qt{font-size:86px}
 .tall .qbtns{flex-wrap:wrap;justify-content:center;margin-top:28px}
 .tall .visor{align-self:stretch;padding:58px 46px 40px}
 .tall .visor a.ph{font-size:30px}
@@ -396,3 +396,10 @@ html:has(.in-quto),body.in-quto{background:#FBFCFD}
 .ctoast .ic{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--qg);color:#09090B}
 .ctoast b{display:block;font-size:17px}
 .s-qcrm[data-step="1"] .ctoast{transform:none}
+
+/* ---------- sizes for Montserrat Black, the main deck's heading font (user, 2026-12-18) ---------- */
+body:not(.tall) .s-qmenu .qt{font-size:72px}
+body:not(.tall) .s-qcrm .qt{font-size:60px}
+body:not(.tall) .s-qcontact .qt{font-size:90px}
+.tall .s-qcrm .qsay .qt{font-size:84px}
+.tall.short .s-qcrm .qsay .qt{font-size:76px}

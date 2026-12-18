@@ -277,13 +277,6 @@
         <p class="qans"><span>Answered within seconds.</span></p></div>
       <div class="qglow"></div>${device('phone-f', lockUI, 'lock', '.16,.25')}<img class="qorb" src="assets/quto-orb.png" alt="" data-m=".3,.5">` },
 
-    { cls: 'q s-qmenu', bg: 'fire', html: `<div class="qside">${fly('Four AI agents.|One team.', 'qt')}<p class="sub" data-m=".45,.8">Start with one, or run all four together. Each one works the way your business already does.</p></div>
-      <div class="qcards">${[['phone', 'Voice', 'AI Calling Agent', 'Answers every call, and calls new leads back.', 2],
-        ['chat', 'Official API', 'AI WhatsApp Agent', 'Replies in seconds and books the slot in the chat.', 4],
-        ['globe', 'Quto Talk', 'AI Chatbot Agent', 'Answers website visitors from your own pages.', 5],
-        ['funnel', 'Every lead source', 'AI CRM for leads', 'Keeps every lead in one place, already qualified.', 6]].map((c, i) =>
-        `<button class="qcard k${i}" data-to="${c[4]}" title="Press ${c[4] + 1}" data-m="${(.14 + i * .08).toFixed(2)},${(.15 + i * .22).toFixed(2)}">${q3(c[0])}${qpill(c[1])}<strong>${c[2]}</strong><span class="d">${c[3]}</span><em>See it work${I('arrow')}</em></button>`).join('')}</div>` },
-
     { cls: 'q s-qwork s-qcall', bg: 'fire', steps: 5, pace: [1500, 1700, 1300, 1500, 3800], html: `${device('phone-l', qinUI, 'main')}
       ${qsay('Inbound calls', 'AI Calling|Agent', 'Picks up every call in seconds, day or night. It talks like a person, answers questions and books the visit.',
         [['lang', 'Hindi, English and Hinglish'], ['transfer', 'Live transfer to your team'], ['doc', 'A summary of every call']])}` },
@@ -373,11 +366,6 @@
       <div class="bhero" data-m=".16,.25">${b3('cover', 'hero')}
         ${[['ig', 'Social media'], ['search', 'SEO and AI search'], ['target', 'Performance ads'], ['code', 'Websites']].map((c, i) => `<span class="bp p${i}" style="--n:${i}"><u>${I(c[0])}</u>${c[1]}</span>`).join('')}</div>` },
 
-    { cls: 'bx s-bmenu', html: `${type('What we do for you', 'bmid', 280, 40)}<p class="sub rise">Pick one, or let all four work together.</p>
-      <div class="bento">${[['ic_social', 'Social media|marketing', 'Reels, posts and your accounts, run for you.', 2], ['ic_seo', 'SEO and|AI search', 'Top of Google, and named by AI assistants.', 4],
-        ['ic_ads', 'Performance|marketing', 'Meta and Google ads that bring leads.', 5], ['ic_web', 'Website design|and development', 'New websites and redesigns, in any technology.', 6]].map((c, i) =>
-        `<button class="bk k${i}" data-to="${c[3]}" title="Press ${c[3] + 1}" data-m="${(.14 + i * .08).toFixed(2)},${(.15 + i * .22).toFixed(2)}">${b3(c[0])}<strong>${c[1].replace('|', '<br>')}</strong><span>${c[2]}</span><em>${I('arrow')}</em></button>`).join('')}</div>` },
-
     { cls: 'bx s-bwork s-bsocial', steps: 4, pace: [1600, 2000, 2200, 3600], html: `${device('phone-l', igUI, 'main')}
       <div class="bsay">${fly('Social media|marketing', 'bt')}<p class="sub" data-m=".5,.9">We run your accounts end to end: plan, shoot, edit, post, reply and report.</p>
         ${chips([['cal', 'A content calendar every month'], ['reels', 'Reels, posts, carousels and stories'], ['chat', 'Comments and DMs answered'], ['chart', 'A clear report every month']], 'bchips')}
@@ -397,7 +385,7 @@
         <ol class="flow4" data-m=".7,1.3">${['Audit', 'Build', 'Test', 'Scale'].map((s, i) => `<li style="--n:${i}"><b>${i + 1}</b>${s}</li>`).join('')}</ol></div>` },
 
     { cls: 'bx s-web s-bweb', loop: true, steps: 3, pace: [5600, 5600, 5600], html: `
-      <div class="wsay">${fly('Websites that|bring enquiries.', 'bt')}<p class="sub" data-m=".4,.7">New websites and redesigns, built in any technology. Like our own three, all live today.</p>
+      <div class="wsay">${fly('Websites|that bring|enquiries.', 'bt')}<p class="sub" data-m=".4,.7">New websites and redesigns, built in any technology. Like our own three, all live today.</p>
         <div class="tech" data-m=".5,.9">${['WordPress', 'Shopify', 'WooCommerce', 'Next.js', 'React', 'Custom code'].map(t => `<span>${t}</span>`).join('')}</div></div>
       ${device('laptop', browser(TABS), '', '.12,.1,0')}${device('phone-f', `<div class="mobs">${SITES.map(k => `<img src="assets/mob-${k}.webp" alt="">`).join('')}</div>${status}`, 'small', '.34,.5,-46')}` },
 
