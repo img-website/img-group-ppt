@@ -1,0 +1,273 @@
+/* ==================== the IMG Global Infotech deck: apps and software ====================
+   A cool, bright product studio: pale blue-grey sweep, devices and 3D things standing on it with real shadows.
+   IMG logo colours (blue, deep navy, a little gold), Sora headlines like the IMG website brochure, DM Sans for the words. */
+:root{--ig:linear-gradient(95deg,#0A6FD6,#009ACE 52%,#2EBBEA);--inavy:#062437;--itx:#4A5B70;
+  --iwall:radial-gradient(60% 46% at 50% -6%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(36% 50% at 104% 8%,rgba(0,154,206,.16),rgba(0,154,206,0) 70%),
+    radial-gradient(34% 46% at -4% 96%,rgba(10,111,214,.12),rgba(10,111,214,0) 70%),linear-gradient(#F7FAFC 0%,#EEF3F8 62%,#E2EAF2 100%)}
+.in-img #fire:before{display:block;inset:auto 0 0 0;height:34%;background:radial-gradient(60% 100% at 50% 100%,rgba(6,36,55,.07),rgba(6,36,55,0) 70%);-webkit-mask:none;mask:none}
+html:has(.in-img),body.in-img{background:#EEF3F8}
+.in-img #bars button.now:after{background:#009ACE}
+.im{color:var(--inavy);font-family:"DM Sans",Pop,Arial,sans-serif;font-weight:400}
+.im .shade{background:rgba(6,36,55,.34)}
+.im .sub{font-family:"DM Sans",Pop,sans-serif;font-weight:400;color:var(--itx);letter-spacing:-.005em;line-height:1.45;text-wrap:pretty}
+.it{font-family:Sora,Pop,sans-serif;font-weight:700;font-synthesis:none;letter-spacing:-.045em;line-height:1.04}
+.it .ln:last-child{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;padding:0 .05em .08em 0;margin-bottom:-.08em}
+.i3{display:block;filter:drop-shadow(0 20px 24px rgba(6,36,55,.2))}
+.ilogo{position:absolute;left:100px;top:62px;height:50px;width:auto}
+.ichips{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;max-width:760px}
+.ichips li{display:flex;align-items:center;gap:12px;padding:7px 22px 7px 7px;border-radius:16px;background:#fff;border:1px solid rgba(6,36,55,.08);font-weight:500;font-size:19px;color:#14263A;box-shadow:0 14px 26px -20px rgba(6,36,55,.5)}
+.ichips u{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--ig);color:#fff;font-size:20px;text-decoration:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
+.on .ichips li{animation:pop .5s cubic-bezier(.2,1.4,.4,1) calc(1.15s + var(--n)*.12s) both}
+
+/* 1 cover: a real phone in a hand, our app working on its screen */
+.ishot{position:absolute;left:50%;top:50%;width:max(100vw,177.7vh);aspect-ratio:1672/941;transform:translate(-50%,-50%)}
+.ishot .frame{position:absolute;left:0;top:0;width:100%;height:100%}
+.im-hand-scr{border-radius:34px;background:#fff}
+.iveil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,249,252,.94) 0%,rgba(246,249,252,.8) 34%,rgba(246,249,252,0) 58%)}
+.s-icover .isay{position:absolute;left:96px;top:0;bottom:0;width:820px;display:flex;flex-direction:column;justify-content:center;padding-top:114px}
+.s-icover .it{font-size:80px}
+.s-icover .sub{margin-top:26px;max-width:600px;font-size:26px}
+.plat{display:flex;gap:10px;margin-top:30px}
+.plat span{display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid rgba(6,36,55,.08);font-weight:500;font-size:19px;box-shadow:0 12px 24px -18px rgba(6,36,55,.5)}
+.plat .ic{font-size:20px;color:#009ACE}
+.dc-done{position:absolute;left:14px;right:14px;bottom:114px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:#062437;color:#fff;box-shadow:0 20px 34px -14px rgba(6,36,55,.6);z-index:3}
+.dc-done u{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1DB954;font-size:20px;text-decoration:none}
+.dc-done strong{display:block;font-size:17px}.dc-done span{font-size:13.5px;opacity:.85}
+.ui-doc .dc-card{background:var(--ig)}
+.ui-doc .dc-book{background:#0A6FD6;box-shadow:0 14px 24px -12px rgba(10,111,214,.7)}
+.ui-doc .dc-cats u{color:#0A6FD6}
+
+/* 2 what we build: four things on studio stands */
+.itop{position:absolute;left:100px;top:74px;width:1200px}
+.s-ibuild .it{font-size:84px}
+.s-ibuild .it .ln,.s-iready .it .ln:first-child{background:none;color:var(--inavy)}
+.s-ibuild .sub{margin-top:16px;font-size:25px}
+.shelf{position:absolute;left:84px;right:84px;top:272px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.pod{text-align:center}
+.stand{position:relative;height:350px}
+.stand .i3{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);height:230px;width:auto;max-width:270px;object-fit:contain;z-index:3}
+.on .stand .i3{animation:lift 5s ease-in-out infinite alternate}
+.k1 .i3{animation-delay:-1.2s!important}.k2 .i3{animation-delay:-2.4s!important}.k3 .i3{animation-delay:-3.6s!important}
+@keyframes lift{from{translate:0 0}to{translate:0 -10px}}
+.stand .top{position:absolute;left:50%;bottom:44px;width:250px;height:62px;margin-left:-125px;border-radius:50%;z-index:2;
+  background:radial-gradient(60% 70% at 46% 38%,#FFFFFF,#F3F6F9 55%,#DEE6EE);box-shadow:inset 0 -3px 5px rgba(6,36,55,.08),inset 0 2px 1px #fff}
+.stand .side{position:absolute;left:50%;bottom:12px;width:250px;height:64px;margin-left:-125px;border-radius:0 0 125px 125px/0 0 31px 31px;z-index:1;
+  background:linear-gradient(90deg,#C9D5E1,#EEF3F7 28%,#FFFFFF 46%,#E8EEF4 70%,#C3CFDC)}
+.stand:after{content:"";position:absolute;left:50%;bottom:0;width:300px;height:44px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,36,55,.28),rgba(6,36,55,0));filter:blur(4px)}
+.pod strong{display:block;margin-top:14px;font-family:Sora,Pop,sans-serif;font-weight:600;font-size:25px;letter-spacing:-.03em;line-height:1.15}
+.pod span{display:block;max-width:300px;margin:8px auto 0;font-size:18px;line-height:1.45;color:var(--itx)}
+.stack{position:absolute;left:100px;right:100px;bottom:52px;display:flex;align-items:center;justify-content:center;gap:10px}
+.stack small{margin-right:6px;font-weight:500;font-size:17px;color:#6A7A8E}
+.stack span{padding:7px 16px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid rgba(6,36,55,.08);font-weight:500;font-size:16.5px}
+
+/* 3 ready-made apps: the real icons, as if on a phone's home screen */
+.s-iready .isay{position:absolute;left:100px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center}
+.s-iready .it{font-size:62px}
+.s-iready .sub{margin-top:24px;font-size:23px}
+.apps{position:absolute;left:700px;right:64px;top:70px;bottom:70px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:6px 8px}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.app img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(6,36,55,.22))}
+.app span{margin-top:8px;font-weight:500;font-size:16px;line-height:1.2;color:#14263A}
+.on .app img{animation:pop .5s cubic-bezier(.2,1.5,.4,1) calc(.5s + var(--n)*.045s) both}
+.on .app span{animation:rise .5s ease-out calc(.65s + var(--n)*.045s) both}
+
+/* 4 same app, your brand: three phones, three brands */
+.s-iyours .isay{position:absolute;left:100px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+.s-iyours .it{font-size:104px}
+.s-iyours .sub{margin-top:24px;font-size:24px}
+.s-iyours .ichips{flex-direction:column;align-items:flex-start;gap:10px;margin-top:26px}
+.itrio{position:absolute;left:684px;right:20px;top:0;bottom:0}
+.itrio .dev{--ph:690px;top:118px}
+.itrio .r0{left:0}.itrio .r1{left:296px;top:84px;z-index:2}.itrio .r2{left:596px}
+.br0 .ui-food{--br:#F05A28}.br1 .ui-food{--br:#12A150}.br2 .ui-food{--br:#7A3BD0}
+.ui-food{transition:none}
+.fd-logo b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+
+/* 5 software */
+.s-isoft .isay{position:absolute;left:100px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+.s-isoft .it{font-size:78px}
+.s-isoft .sub{margin-top:24px;font-size:23px}
+.s-isoft .ichips{flex-direction:column;align-items:flex-start;width:fit-content;gap:10px}
+.s-isoft .laptop{--ph:630px;left:690px;top:135px}
+.erp aside b u{background:var(--ig)}
+.chart .ar{fill:rgba(10,111,214,.12)}
+.chart .ln{stroke:#0A6FD6}
+
+/* 6 contact: business cards on the desk, next to the app idea in the notebook */
+.idesk{position:absolute;inset:0;background:#EEF2F6 url(assets/im-desk.jpg) 50% 50%/cover no-repeat}
+.s-icontact .isay{position:absolute;left:96px;top:164px;width:720px}
+.s-icontact .it{font-size:84px}
+.s-icontact .sub{margin-top:24px;max-width:600px;font-size:25px}
+.s-icontact .xbtns{position:static;margin-top:34px}
+.s-icontact .xbtns .go{background:var(--ig);color:#fff;box-shadow:0 18px 30px -16px rgba(10,111,214,.6)}
+.s-icontact .xbtns .ghost{border-color:var(--inavy);color:var(--inavy)}
+.icards{position:absolute;left:90px;top:584px;width:860px;height:250px}
+.icard{position:absolute;top:0;width:400px;height:226px;padding:24px 26px;border-radius:10px;color:var(--inavy);display:flex;flex-direction:column;
+  background:linear-gradient(135deg,#FFFFFF,#F7F9FB);box-shadow:0 1px 1px rgba(6,36,55,.12),0 3px 4px -2px rgba(6,36,55,.18),0 24px 34px -18px rgba(6,36,55,.45);transition:transform .25s}
+.icard.c0{left:0;rotate:-3.5deg}.icard.c1{left:430px;top:14px;rotate:2.5deg}
+.icard:hover{transform:translateY(-6px)}
+.icard img{height:36px;width:auto;align-self:flex-start;margin-bottom:auto}
+.icard strong{font-family:Sora,Pop,sans-serif;font-weight:600;font-size:25px;letter-spacing:-.03em}
+.icard span{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-weight:600;font-size:21px}
+.icard span .ic{color:#009ACE}
+.icard em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:14.5px;color:var(--itx)}
+.icard em .ic{font-size:15px;color:#009ACE}
+.icard:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#009ACE,#0A6FD6 70%,#E09800 70%,#E09800)}
+
+/* ---------- the IMG deck on upright phones and tablets ---------- */
+.tall .im .stage{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:40px;padding:70px 46px 132px}
+.tall .im .stage>*{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0;flex:none}
+.tall.short .im .stage{gap:26px;padding:46px 40px 104px}
+.tall .im .stage>:is(.shelf,.apps,.itrio,.icards){flex:1 1 0;min-height:0}
+.tall .im .isay{display:flex;flex-direction:column;align-items:center;width:auto;padding:0;text-align:center}
+.tall .im .it .ln{margin:0 auto}
+.tall .im .sub{font-size:31px;max-width:800px;text-align:center;margin-left:auto;margin-right:auto}
+.tall.short .im .sub{font-size:27px}
+.tall .im .ichips{justify-content:center;flex-direction:row!important;align-items:center!important;width:auto!important}
+.tall .im .ichips li{font-size:22px}
+.tall .im .ilogo{align-self:flex-start;height:52px}
+/* 1 cover: the photo turns into a band at the bottom, the words above it */
+.tall .s-icover .stage{justify-content:flex-start;align-items:stretch}
+.tall .ishot{left:50%;top:auto;bottom:0;width:auto;height:58%;transform:translateX(-64%)}
+.tall .iveil{background:linear-gradient(180deg,rgba(246,249,252,1) 0%,rgba(246,249,252,.96) 38%,rgba(246,249,252,0) 52%)}
+.tall .s-icover .isay{align-items:flex-start;text-align:left;margin-top:40px}
+.tall .s-icover .it{font-size:80px}
+.tall .s-icover .it .ln{margin:0}
+.tall .s-icover .sub{text-align:left;margin-left:0;margin-top:22px}
+.tall .plat{flex-wrap:wrap}
+.tall .plat span{font-size:22px}
+.tall.short .s-icover .it{font-size:70px}
+.tall.short .ishot{height:52%}
+.tall.short .iveil{background:linear-gradient(180deg,rgba(246,249,252,1) 0%,rgba(246,249,252,.96) 44%,rgba(246,249,252,0) 56%)}
+/* 2 what we build: two by two */
+.tall .itop{width:auto;text-align:center}
+.tall .s-ibuild .it{font-size:92px}
+.tall .shelf{align-self:stretch;flex:1 1 0;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px 24px}
+.tall .pod{display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.tall .stand{flex:1 1 0;min-height:200px;height:auto}
+.tall .stand .i3{height:calc(100% - 96px);max-height:300px;max-width:300px}
+.tall .pod strong{font-size:28px}
+.tall .pod span{font-size:20px}
+.tall .stack{flex-wrap:wrap;width:auto;align-self:stretch}
+.tall .stack span{font-size:19px}
+.tall.short .pod span{display:none}
+.tall .stack small{width:100%;text-align:center}
+/* 3 ready-made apps */
+.tall .s-iready .it{font-size:92px}
+.tall .apps{align-self:stretch;flex:1 1 0;min-height:0;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:4px 8px}
+.tall .app img{width:min(116px,74%)}
+.tall .app span{font-size:19px}
+.tall.short .app img{width:min(92px,66%)}
+.tall.short .app span{font-size:16px;margin-top:4px}
+/* 4 same app, your brand */
+.tall .s-iyours .it{font-size:108px}
+.tall .s-iyours .it .ln{display:inline-block}
+.tall .itrio{align-self:stretch;flex:1 1 0;min-height:0}
+.tall .itrio{container-type:size}
+.tall .itrio .dev{--P:min(100cqh - 20px,90cqw)}
+.tall .itrio .r1{--ph:var(--P);left:calc(50cqw - var(--P)*.2333);top:calc(50cqh - var(--P)/2)}
+.tall .itrio .r0,.tall .itrio .r2{--ph:calc(var(--P)*.84);top:calc(50cqh - var(--P)*.42)}
+.tall .itrio .r0{left:calc(50cqw - var(--P)*.556)}.tall .itrio .r2{left:calc(50cqw + var(--P)*.164)}
+/* 5 software */
+.tall .s-isoft .it{font-size:92px}
+.tall .im.s-isoft .laptop{--ph:min(calc((var(--sw) - 40px)*.7166),calc(var(--sh) - 920px))}
+/* 6 contact */
+.tall .s-icontact .stage{justify-content:flex-start;gap:40px}
+.tall .idesk{background-position:68% 50%}
+.tall .idesk:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,247,250,.95) 0%,rgba(244,247,250,.9) 38%,rgba(244,247,250,0) 58%)}
+.tall .s-icontact .isay{margin-top:20px}
+.tall .s-icontact .it{font-size:80px}
+.tall .s-icontact .xbtns{flex-wrap:wrap;justify-content:center}
+.tall .icards{width:auto;height:auto;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:26px}
+.tall .icard{position:relative;left:auto!important;top:auto!important;width:min(640px,94%);height:auto;min-height:250px}
+.tall .icard strong{margin-top:22px;font-size:32px}
+.tall .icard span{font-size:27px}
+.tall .icard em{font-size:19px}
+.tall.short .icard{min-height:200px;padding:18px 24px}
+.tall.short .icard strong{margin-top:14px;font-size:27px}
+.tall.short .icard span{font-size:23px;margin-bottom:6px}
+.tall.short .s-icontact .it{font-size:68px}
+/* the coded screens of the IMG deck (kept from v4) */
+/* doctor booking */
+.ui-doc{position:absolute;inset:0;padding:72px 18px 0;background:linear-gradient(#EEF4FF,#fff 40%);color:#0B1F3A}
+.dc-top small{font-size:15px;color:#5B6B80}
+.dc-top strong{display:block;font-size:30px;letter-spacing:-.03em}
+.dc-search{display:flex;align-items:center;gap:10px;height:50px;margin-top:14px;padding:0 16px;border-radius:16px;background:#fff;font-size:15px;color:#8090A5;box-shadow:0 0 0 1px #E3EAF3}
+.dc-cats{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;text-align:center}
+.dc-cats u{display:grid;place-items:center;width:64px;height:64px;margin-bottom:6px;border-radius:20px;background:#fff;color:#2F6BFF;font-size:26px;text-decoration:none;box-shadow:0 0 0 1px #E3EAF3}
+.dc-card{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px;border-radius:22px;background:var(--ig);color:#fff}
+.dc-card>u{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.22);font-weight:700;font-size:18px;text-decoration:none}
+.dc-card strong{display:block;font-size:18px}.dc-card span{font-size:14px;opacity:.9}
+.dc-card em{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-style:normal;font-size:13px}
+.dc-card em .ic{fill:#FFD166;color:#FFD166}
+.dc-slots{margin-top:18px}
+.dc-slots small{font-weight:700;font-size:15px}
+.dc-slots div{display:flex;gap:8px;margin-top:8px}
+.dc-slots span{flex:1;padding:11px 0;border-radius:12px;background:#fff;text-align:center;font-weight:700;font-size:14.5px;box-shadow:0 0 0 1px #E3EAF3}
+.dc-slots .on{background:#0B1F3A;color:#fff;box-shadow:none}
+.dc-book{position:absolute;left:18px;right:18px;bottom:36px;padding:16px;border-radius:18px;background:#2F6BFF;color:#fff;text-align:center;font-weight:700;font-size:17px;box-shadow:0 14px 24px -12px rgba(47,107,255,.7)}
+.dc-near{margin-top:18px}
+.dc-near small{font-weight:700;font-size:15px}
+.dc-near>div{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E3EAF3}
+.dc-near u{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#EEF4FF;color:#2F6BFF;font-weight:700;font-size:14px;text-decoration:none}
+.dc-near b{display:block;font-size:15.5px}.dc-near span{font-size:13px;color:#5B6B80}
+/* food delivery */
+.ui-food{--br:#2F6BFF;position:absolute;inset:0;padding:70px 18px 0;background:#F7F8FA;color:#16181D;transition:--br .9s}
+.fd-top{display:flex;align-items:center;justify-content:space-between}
+.fd-logo{display:flex;align-items:center;gap:10px}
+.fd-logo u{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--br);color:#fff;font-size:22px;text-decoration:none}
+.fd-logo span{position:relative;display:block;width:200px;height:30px;overflow:hidden}
+.fd-top small{display:flex;align-items:center;gap:4px;font-size:14px;color:#5B616E}
+.fd-top small .ic{color:var(--br)}
+.fd-search{display:flex;align-items:center;gap:10px;height:48px;margin-top:16px;padding:0 16px;border-radius:15px;background:#fff;font-size:15px;color:#8A90A0;box-shadow:0 0 0 1px #E7E9EE}
+.fd-hero{position:relative;display:flex;margin-top:16px;padding:20px;border-radius:24px;background:var(--br);color:#fff;overflow:hidden;height:170px}
+.fd-hero small{font-size:13.5px;opacity:.9}
+.fd-hero strong{display:block;margin:4px 0 12px;font-size:25px;line-height:1.12;letter-spacing:-.02em}
+.fd-hero span{display:inline-block;padding:8px 16px;border-radius:14px;background:#fff;color:var(--br);font-weight:700;font-size:14px}
+.fd-cats{display:flex;gap:8px;margin-top:16px}
+.fd-cats span{padding:8px 14px;border-radius:14px;background:#fff;font-weight:700;font-size:14px;box-shadow:0 0 0 1px #E7E9EE}
+.fd-cats .on{background:var(--br);color:#fff;box-shadow:none}
+.fd-list>div{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #EEF0F3}
+.th{flex:none;width:62px;height:62px;border-radius:16px;background:radial-gradient(circle at 40% 35%,#FFE3A8,#E99A3C 60%,#B6602A)}
+.th.t1{background:radial-gradient(circle at 40% 35%,#FFF0C8,#F2C14E 45%,#D64E2A 75%)}
+.fd-list>div>div{flex:1}.fd-list strong{display:block;font-size:16px}
+.fd-list span{display:flex;align-items:center;gap:4px;font-size:13px;color:#6A707C}.fd-list span .ic{fill:#FFB000;color:#FFB000}
+.fd-list b{font-size:16px}
+.fd-list em{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--br);color:#fff;font-style:normal;font-weight:700;font-size:20px}
+.fd-nav{position:absolute;left:0;right:0;bottom:0;height:84px;padding:0 34px 20px;display:flex;align-items:center;justify-content:space-between;background:#fff;font-size:26px;color:#9AA0AC;box-shadow:0 -1px 0 #ECEEF2}
+.fd-nav .on{color:var(--br)}
+.off{position:absolute;right:20px;top:50%;width:118px;height:118px;margin-top:-59px;border-radius:50%;display:grid;place-content:center;text-align:center;border:3px dashed rgba(255,255,255,.7);background:rgba(255,255,255,.16);font-style:normal;font-weight:700;font-size:16px;letter-spacing:.08em;color:#fff}
+.off b{display:block;font-size:38px;letter-spacing:-.03em;line-height:1}
+.fd-h{margin:16px 0 2px;font-size:17px}
+/* ERP */
+.erp{position:absolute;inset:0;display:flex;background:#F4F7FB;color:#0B1F3A;font-size:16px}
+.erp aside{width:220px;flex:none;padding:22px 14px;background:#0B1F3A;color:#B8C6DA;display:flex;flex-direction:column;gap:4px}
+.erp aside b{display:flex;align-items:center;gap:10px;margin:0 8px 20px;color:#fff;font-size:21px}
+.erp aside b u{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--ig);font-size:19px;text-decoration:none}
+.erp aside span{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:16.5px}
+.erp aside .now{background:rgba(255,255,255,.1);color:#fff;font-weight:700}
+.erp section{flex:1;min-width:0;padding:22px 26px}
+.erp header{display:flex;align-items:center;gap:16px}
+.erp h5{margin-right:auto;font-size:27px;letter-spacing:-.03em}
+.erp header>u{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:20px;text-decoration:none;box-shadow:0 0 0 1px #E3E8EE}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kp div{padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E8EDF3}
+.kp small{display:block;font-size:14px;color:#5B6B80}
+.kp strong{display:block;margin-top:2px;font-size:31px;letter-spacing:-.03em}
+.kp em{font-style:normal;font-weight:700;font-size:13.5px;color:#13985A}
+.kp .k2 em{color:#D9480F}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.two>div{padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E8EDF3}
+.two h6{font-size:17px;margin-bottom:10px}
+.chart svg{display:block;width:100%;height:300px}
+.chart .ar{fill:url(#none);fill:rgba(47,107,255,.12)}
+.chart .ln{fill:none;stroke:#2F6BFF;stroke-width:4;stroke-dasharray:900;stroke-dashoffset:900}
+.on .chart .ln{animation:draw 2.4s ease-out .9s forwards}
+.days{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:#8090A5}
+.stock>div{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #EEF2F6;font-size:15.5px}
+.stock span{flex:1}.stock b{width:44px;text-align:right}
+.stock em{width:84px;padding:4px 0;border-radius:10px;text-align:center;font-style:normal;font-weight:700;font-size:13px}
+.stock .low{background:#FFF1E6;color:#D9480F}.stock .ok{background:#E7F7EF;color:#13985A}
+.etoast{position:absolute;right:26px;top:18px;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:16px;background:#0B1F3A;color:#fff;font-size:15px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);z-index:3}
+.etoast .ic{width:32px;height:32px;padding:7px;border-radius:50%;background:#1DB954}
+.etoast b{display:block;font-size:17px}
