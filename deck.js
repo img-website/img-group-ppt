@@ -21,6 +21,7 @@
     car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     pin: '<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     call: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
     mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
@@ -118,9 +119,10 @@
     'phone-r': [402, 880, [[.03422, .04051], [.88032, .02008], [.91963, .98133], [.081, .96122]]],
     'phone-f': [402, 880, [[.05394, .02258], [.94606, .02258], [.94606, .97742], [.05394, .97742]]],
     laptop: [1320, 857, [[.10865, .02052], [.89135, .02052], [.89803, .73682], [.10197, .73682]]],
-    'table-laptop': [1320, 857, [[.37477, .21229], [.72072, .22555], [.66602, .4279], [.3198, .39448]]],
+    // the chair photo is shown mirrored (slide 3), so these corners are mirrored too: x becomes 1 - x
+    'table-laptop': [1320, 857, [[.27928, .22555], [.62523, .21229], [.6802, .39448], [.33398, .4279]]],
     'im-hand': [402, 880, [[.64791, .13448], [.82305, .12925], [.82818, .82403], [.65406, .83032]]],
-    'table-phone': [402, 880, [[.65817, .31913], [.73994, .32754], [.69765, .47431], [.6149, .46454]]]
+    'table-phone': [402, 880, [[.26006, .32754], [.34183, .31913], [.3851, .46454], [.30235, .47431]]]
   };
   const screen = (kind, inner) => `<div class="scr ${kind}-scr" data-fit="${kind}">${inner}</div>`;
   const device = (kind, inner, cls = '', m = '.10,0,-46') => `<div class="dev ${kind} ${cls}" data-m="${m}"><div class="float"><i class="shade"></i>${screen(kind, inner)}<img class="frame" src="assets/${kind}.webp" alt=""></div></div>`;
@@ -143,46 +145,52 @@
     <div class="view">${view || tabs.map(n => `<img src="assets/web-${n[2]}.webp" alt="${n[0]}">`).join('')}</div></div>`;
 
   /* ---------- the group deck ---------- */
-  // slide 2: a receipt that prints out of a real printer
-  const receipt = `<div class="rc-slot"><div class="rc-paper"><div class="rc-in">
-      <div class="rc-head"><strong>IMG GROUP</strong><span>of companies</span><span>Jaipur, since 2014</span></div>
-      <div class="rc-row rc-meta"><span>Receipt</span><span>12 years of work</span></div>
-      ${D.proof.map(p => `<div class="rc-item"><span>${p[0]}</span><b>${p[1]}</b><small>${p[2]}</small></div>`).join('')}
-      <div class="rc-row"><span>You paid for</span><span>the work</span></div>
-      <div class="rc-row"><span>You got</span><span>the results</span></div>
-      <div class="rc-row rc-total"><span>Total</span><b>Growth</b></div>
-      <p class="rc-thanks">Thank you for growing with us</p><i class="rc-bar"></i></div>
-      <div class="rc-stamp"><span>Achieved</span></div></div></div>`;
-  // the last slide: one business card per company on a desk, and the office address
-  const bcard = (c, i) => `<div class="bcard ${c.id}" style="--n:${i}"><div class="paper">
-      <div class="bc-top"><img src="${c.logo}" alt="${c.name}"><em>${c.what}</em></div>
-      <div class="bc-ppl">${c.people.map(p => `<a href="${tel(p[1])}">${p[0] ? `<small>${p[0]}</small>` : ''}<span>${I('call')}${p[1]}</span></a>`).join('')}</div>
-      <div class="bc-foot"><a href="mailto:${c.mail}">${I('mail')}${c.mail}</a><a href="https://${c.web}" target="_blank" rel="noopener">${I('globe')}${c.web}</a></div></div></div>`;
-  const office = `<a class="bcard office" style="--n:3" href="${D.office.map}" target="_blank" rel="noopener"><div class="paper">
-      <span class="pinb">${I('pin')}</span><div><small>Visit us</small><strong>${D.office.lines.join('<br>')}</strong><span class="hrs">${I('clock')}${D.office.hours}</span></div></div></a>`;
-
+  // slide 2: our two results. Each card explains its number with a small picture:
+  // reply time as two bars (before, and with us), the strategies as a line from 2014 to today.
+  const sign = t => t.replace(/^-/, '−');
+  const proofs = () => { const [a, b] = D.proof; return `
+    <div class="pf-card" data-m=".16,.3"><strong class="pf-num" data-count>${sign(a[0])}</strong><p class="pf-line">${a[1]}</p>
+      <div class="pf-race"><div class="pf-lane old"><span>Before</span><i><b></b></i><em>${I('clock')}${D.proofBefore}</em></div>
+        <div class="pf-lane new"><span>With us</span><i><b></b></i><em>${I('bolt')}${D.proofAfter}</em></div></div>
+      <small class="pf-foot">${I('users')}${a[2]}</small></div>
+    <div class="pf-card" data-m=".28,.6"><strong class="pf-num" data-count>${sign(b[0])}</strong><p class="pf-line">${b[1]}</p>
+      <div class="pf-years"><div class="pf-track"><b></b>${Array.from({ length: 13 }, (_, i) => `<i style="--n:${i}"></i>`).join('')}</div>
+        <div class="pf-ends"><span>2014</span><span>Today</span></div></div>
+      <small class="pf-foot">${I('cal')}${b[2]}</small></div>`; };
+  // slide 4: client logos in rows that keep sliding (each row holds its logos twice, so the loop has no seam).
+  // A row stops under the mouse; a tap opens the brand's Instagram (or its website) in a new tab.
+  // Wide screens get 3 rows, upright phones and tablets 4; CSS shows one set.
+  const att = t => esc(String(t)).replace(/"/g, '&quot;');
+  const linkOf = h => (/^https?:\/\//.test(h) ? h : `https://www.instagram.com/${h}/`);
+  const clTile = (c, copy) => { const web = /^https?:\/\//.test(c[3]);
+    return `<a class="cl" href="${att(linkOf(c[3]))}" target="_blank" rel="noopener" draggable="false"${copy ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${att(c[0])}, ${att(c[1])}. Opens ${web ? 'their website' : 'their Instagram'}"`}>
+      <span class="cl-logo"><img src="assets/clients/${c[2]}.webp" alt="" draggable="false"></span><span class="cl-cat">${esc(c[1])}</span>${I(web ? 'globe' : 'ig', 'cl-go')}</a>`; };
+  const lanes = (n, cls) => `<div class="cl-rows ${cls}">${Array.from({ length: n }, (_, r) => D.clients.filter((_, i) => i % n === r)).map((row, r) =>
+    `<div class="cl-row${r % 2 ? ' back' : ''}" style="--t:${(row.length * 4.4).toFixed(1)}s" data-m="${(.1 + r * .07).toFixed(2)},${(.35 + r * .18).toFixed(2)}"><div class="cl-track">${row.map(c => clTile(c)).join('')}${row.map(c => clTile(c, 1)).join('')}</div></div>`).join('')}</div>`;
   const MAIN = [
     { cls: 's-cover', back: '<div class="photo"></div>', html: `
-      <div class="hello">${type('Welcome to', 'serif', 350, 55, 'p')}${type('IMG Group', 'mega', 900, 60, 'h1')}</div>` },
+      <div class="hello">${type('Welcome to', 'serif', 350, 55, 'p')}${type('IMG Group', 'mega', 900, 60, 'h1')}
+        <p class="since"><i></i>${type(D.since, 'line', 1700, 30, 'span')}<i></i></p></div>` },
 
     { cls: 's-proof', bg: 'fire', html: `
-      <div class="pf-say">${fly('RESULTS?|WE KEEP|RECEIPTS.', 'big')}<p class="sub" data-m=".5,.9">Not just what we built. What it achieved.</p></div>
-      <div class="printer" data-m=".14,.3">${receipt}<img class="pr" src="assets/printer.webp" alt=""></div>` },
+      <div class="pf-say">${fly('Proof,|not promises.', 'big')}<p class="sub" data-m=".4,.7">Not just what we built. What it achieved.</p></div>
+      <div class="pf-cards">${proofs()}</div>` },
 
     { cls: 's-toc', html: `<div class="table" data-m=".06,0">
         ${screen('table-laptop', browser(TABS.slice(0, 1)))}${screen('table-phone', reel('showreel'))}<img class="frame" src="assets/table.webp" alt=""></div>
-      <div class="hub">${type('Meet the family.', 'mid', 330, 46)}<p class="about rise">${D.about}</p>
+      <div class="hub">${type('Meet the family.', 'mid', 330, 46)}
       <div class="folders">${D.companies.map((c, i) => `<button class="folder" data-go="${c.id}" data-m="${(.14 + i * .1).toFixed(2)},${(.2 + i * .25).toFixed(2)}" aria-label="Open the ${c.name} slides">
         <span class="fold"><img src="${c.logo}" alt="${c.name}"></span><strong>${c.what}</strong><span class="does">${c.does}</span></button>`).join('')}</div>
       <p class="hint rise">${I('grid')}Tap a folder to open its slides</p></div>
       <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 8-7 2-3 7z"/></svg>` },
 
-    { cls: 's-ind', bg: 'fire', html: `${type('INDUSTRIES WE GROW', 'big', 300, 36)}<p class="sub rise">Our three companies work across all of these</p>
-      <div class="dots">${D.industries.map((x, i) => `<div data-m="${(.1 + (i % 6) * .05).toFixed(2)},${((i % 6) * .16).toFixed(2)}" style="--n:${i}"><i>${I(x[0])}</i><span>${x[1]}</span></div>`).join('')}</div>` },
+    { cls: 's-clients', bg: 'fire', html: `
+      <div class="cl-say">${fly('Brands that|grow with us.', 'big')}<p class="sub" data-m=".3,.6">${D.clients.length} brands, from fashion and food to schools. Tap a logo to see their Instagram.</p></div>
+      ${lanes(3, 'w3')}${lanes(4, 't4')}` },
 
     { cls: 's-contact', back: '<div class="desk"></div>', html: `
-      <div class="pk-say">${fly('Pick a card.|Any card.', 'big')}<p class="sub rise">Three companies, one team. Call whoever you need first.</p></div>
-      <div class="cards">${D.companies.map(bcard).join('')}${office}</div>` }
+      <div class="pk-say">${fly('Let’s stay|in touch.', 'big')}<p class="sub rise" data-team-sub></p><div data-team-office></div></div>
+      <div class="team" data-team></div>` }
   ];
 
   /* ==================== the Quto AI deck: opens from its folder on slide 3, or with the Q key ==================== */
@@ -312,11 +320,8 @@
         `<div class="ind" data-m="${(.12 + i * .06).toFixed(2)},${(.1 + i * .18).toFixed(2)}" style="--n:${i}"><div class="pic">${q3(x[0])}<span class="won">${I('check')}${x[3]}</span></div><strong>${x[1]}</strong><span class="d">${x[2]}</span></div>`).join('')}</div>` },
 
     { cls: 'q s-qcontact', bg: 'fire', html: `<img class="qlogo" src="assets/logo-quto.png" alt="Quto AI">
-      <div class="qend">${fly('Ready to put an|AI agent to work?', 'qt')}<p class="sub rise">Tell us what the agent should handle. We build it, test it with you and take it live.</p>
-        <div class="qbtns rise"><a class="go" href="https://www.qutoai.com/contact" target="_blank" rel="noopener">Book a call${I('arrow')}</a><button class="ghost" data-home>${I('grid')}Back to IMG Group</button></div></div>
-      <div class="visor" data-m=".2,.3"><img class="vorb" src="assets/quto-orb.png" alt="">
-        <small>Call us</small>${QC.people.map(p => `<a class="ph" href="${tel(p[1])}">${porb('call')}${p[1]}</a>`).join('')}
-        <small>Write to us</small><a href="mailto:${QC.mail}">${porb('mail')}${QC.mail}</a><a href="https://${QC.web}" target="_blank" rel="noopener">${porb('globe')}${QC.web}</a></div>` }
+      <div class="qend">${fly('Ready to put an|AI agent to work?', 'qt')}<p class="sub rise">Tell us what the agent should handle. We build it, test it with you and take it live.</p></div>
+      <div class="qhero" data-m=".2,.3"><img src="assets/quto-orb-big.png" alt=""></div>` }
   ];
 
   /* ==================== the BoostronixX deck: opens from its folder on slide 3, or with the B key ==================== */
@@ -395,9 +400,7 @@
         <ul>${p.items.map(t => `<li>${I('check')}${t}</li>`).join('')}</ul></div>`).join('')}</div>` },
 
     { cls: 'bx s-bcontact', html: `<img class="blogo" src="${BX.logo}" alt="BoostronixX">
-      ${fly('Let’s make your brand|impossible to miss.', 'bt')}<p class="sub rise">Tell us your goal. We reply within 24 hours with quick wins and a clear plan.</p>
-      <div class="xcon rise">${BX.people.map(p => `<a href="${tel(p[1])}">${I('call')}<span><small>${p[0]}</small>${p[1]}</span></a>`).join('')}<a class="s" href="mailto:${BX.mail}">${I('mail')}${BX.mail}</a><a class="s" href="https://${BX.web}" target="_blank" rel="noopener">${I('globe')}${BX.web}</a></div>
-      <div class="xbtns rise"><a class="go" href="https://www.boostronixx.com/contact/" target="_blank" rel="noopener">Get a free audit${I('arrow')}</a><button class="ghost" data-home>${I('grid')}Back to IMG Group</button></div>
+      ${fly('Let’s make your brand|impossible to miss.', 'bt')}
       ${b3('rocket', 'rk')}` }
   ];
 
@@ -456,10 +459,7 @@
       ${device('laptop', browser([['app.yourcompany.com', '', '']], dashUI), '', '.12,.15,0')}` },
 
     { cls: 'im s-icontact', back: '<div class="idesk"></div>', html: `<img class="ilogo" src="${IM.logo}" alt="IMG Global Infotech">
-      <div class="isay">${fly('Got an app idea?|Let’s build it.', 'it')}<p class="sub rise">Share the idea, or pick a ready-made app. We send a free estimate and a plan.</p>
-        <div class="xbtns rise"><a class="go" href="https://${IM.web}" target="_blank" rel="noopener">Get a free estimate${I('arrow')}</a><button class="ghost" data-home>${I('grid')}Back to IMG Group</button></div></div>
-      <div class="icards">${IM.people.map((p, i) => `<a class="icard c${i}" href="${tel(p[1])}" data-m="${(.16 + i * .1).toFixed(2)},${(.3 + i * .3).toFixed(2)}"><img src="${IM.logo}" alt=""><strong>${p[0]}</strong><span>${I('call')}${p[1]}</span>
-          <em>${I('mail')}${IM.mail}</em><em>${I('globe')}${IM.web}</em></a>`).join('')}</div>` }
+      <div class="isay">${fly('Got an app idea?|Let’s build it.', 'it')}<p class="sub rise">Share the idea, or pick a ready-made app. We send a free estimate and a plan.</p></div>` }
   ];
 
   [...BXS, ...IMS].forEach(s => { s.bg = 'fire'; }); // their wall stays still behind them, like the group deck's fire wall
@@ -475,12 +475,13 @@
   const HUB = 2; // the group slide with the three folders
   const OPEN = { b: 'bx', i: 'img', q: 'quto', a: 'quto' }; // keys on the group deck that open a company deck
   const deck = $('#deck'), bars = $('#bars'), blur = $('#pushBlur');
+  const partsOf = el => $$('[data-m]', el).map(e => { const [d, lag, turn] = e.dataset.m.split(',').map(Number); return { e, d, lag: lag * 230, turn: turn || 0 }; });
   Object.values(SETS).forEach(S => S.slides.forEach((s, i) => {
     const el = document.createElement('section');
     el.className = `slide d-${S.name} ${s.cls} ${s.bg || ''}`; el.setAttribute('aria-label', `${S.name === 'main' ? '' : S.title + ', '}slide ${i + 1} of ${S.slides.length}`);
     el.innerHTML = (s.back || '') + `<div class="stage">${s.html}</div>`;
     deck.append(el); s.el = el;
-    s.parts = $$('[data-m]', el).map(e => { const [d, lag, turn] = e.dataset.m.split(',').map(Number); return { e, d, lag: lag * 230, turn: turn || 0 }; });
+    s.parts = partsOf(el);
   }));
   let set = SETS.main, slides = set.slides;
   $$('.s-toc [data-go]').forEach(b => { const k = Object.keys(OPEN).find(x => OPEN[x] === b.dataset.go); if (k) b.title = `Open the ${SETS[b.dataset.go].title} slides (press ${k.toUpperCase()})`; });
@@ -522,9 +523,11 @@
   const warm = s => vids(s).forEach(v => { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } });
   $$('.reel').forEach(r => { const v = $('video', r), b = $('.seek i', r); v.addEventListener('timeupdate', () => { b.style.transform = `scaleX(${v.duration ? v.currentTime / v.duration : 0})`; }); });
   const count = s => { if (!STILL) $$('[data-count]', s.el).forEach(e => {
-    const full = e.dataset.full || (e.dataset.full = e.textContent), n = parseInt(full, 10), tail = full.replace(/^\d+/, ''), t0 = performance.now() + 650;
-    const f = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); e.textContent = p < 1 && s.el.classList.contains('on') ? Math.round(n * (1 - Math.pow(1 - p, 4))) + tail : full; if (e.textContent !== full || p < 1 && s.el.classList.contains('on')) requestAnimationFrame(f); };
-    e.textContent = '0' + tail; requestAnimationFrame(f);
+    const full = e.dataset.full || (e.dataset.full = e.textContent), m = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(full); if (!m) return;
+    const n = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = performance.now() + 650;
+    const f = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1100)), live = p < 1 && s.el.classList.contains('on');
+      e.textContent = live ? m[1] + (n * (1 - Math.pow(1 - p, 4))).toFixed(dec) + m[3] : full; if (live) requestAnimationFrame(f); };
+    e.textContent = m[1] + (0).toFixed(dec) + m[3]; requestAnimationFrame(f);
   }); };
 
   /* ---------- the carousel ----------
@@ -541,7 +544,8 @@
   };
   const settle = s => { if (!s) return; s.landing = 0; s.el.style.transform = ''; s.parts.forEach(m => { m.e.style.translate = ''; m.e.style.rotate = ''; }); };
   const smear = v => { if (canBlur) blur.setAttribute('stdDeviation', `${Math.max(0, Math.min(innerWidth * .02, v)).toFixed(1)} 0`); };
-  const mark = n => { $$('button', bars).forEach((b, i) => { b.classList.toggle('past', i < n); b.classList.toggle('now', i === n); }); history.replaceState(null, '', '#' + set.hash + (n + 1)); };
+  const mark = n => { $$('button', bars).forEach((b, i) => { b.classList.toggle('past', i < n); b.classList.toggle('now', i === n); }); history.replaceState(null, '', '#' + set.hash + (n + 1));
+    document.body.classList.toggle('atend', set === SETS.main && n === slides.length - 1); };
   // the next slide waits just outside the screen, already drawn, so the first frames of the push do not stutter
   const park = n => { if (STILL || busy || cur !== n) return; slides.forEach((s, i) => { const near = i === n + 1; s.el.classList.toggle('near', near); if (near) s.el.style.transform = 'translate3d(100%,0,0)'; }); };
   const unpark = keep => Object.values(SETS).forEach(S => S.slides.forEach(s => { if (s !== slides[keep] && s.el.classList.contains('near')) { s.el.classList.remove('near'); s.el.style.transform = ''; } }));
@@ -552,8 +556,8 @@
   };
 
   // p0: how far a finger already pulled the slide
-  async function push(n, dir, p0 = 0) {
-    const from = slides[cur], to = slides[n]; busy = true; rate = 1; unpark(n); mark(n); stopSteps(from); warm(to); from.landing = to.landing = 0;
+  async function push(n, dir, p0 = 0, src) {
+    const from = src || slides[cur], to = slides[n]; busy = true; rate = 1; unpark(n); mark(n); stopSteps(from); warm(to); from.landing = to.landing = 0;
     if (from.cls === 's-cover' && dir > 0 && !p0) { from.el.classList.add('bye'); await wait(260); }
     pose(from, to, dir, p0, () => p0, () => p0);
     to.el.classList.add('show', 'on'); media(to, true); runSteps(to); count(to);
@@ -578,8 +582,9 @@
     if (instant || STILL || cur < 0) { stopSteps(slides[cur]); unpark(); mark(n); slides[n].el.classList.add('show', 'on'); arrive(n); runSteps(slides[n]); count(slides[n]); return; }
     push(n, n > cur ? 1 : -1);
   }
-  // in a company deck, going back from its first slide or on from its last returns to the group's contents
-  const step = d => { if (set !== SETS.main && !busy && (goal + d < 0 || goal + d >= slides.length)) return home(); go(goal + d); };
+  // in a company deck, going back from its first slide returns to the group's contents (slide 3), and going on
+  // from its last slide carries on with the group deck at slide 4, as if the company's slides sat in between
+  const step = d => { if (set !== SETS.main && !busy && (goal + d < 0 || goal + d >= slides.length)) return d < 0 ? home() : cross(SETS.main, HUB + 1); go(goal + d); };
 
   /* ---------- company decks ----------
      A folder on slide 3 opens: the company's first slide grows out of the folder while slide 2 zooms in behind it.
@@ -600,7 +605,9 @@
     requestAnimationFrame(f);
   };
   const adopt = (S, n) => { set = S; slides = S.slides; cur = n; goal = n; drawBars(); mark(n); };
+  let want = 0; // the newest jump asked for while a slide was still moving: it waits until the slide has landed
   const jump = (S, n) => {
+    if (busy) { const id = ++want; rate = 3; const later = () => (busy ? setTimeout(later, 50) : id === want && jump(S, n)); return void setTimeout(later, 50); }
     if (S !== set) { const s = slides[cur]; if (s) { stopSteps(s); s.el.classList.remove('show', 'on', 'bye'); media(s, false); settle(s); } unpark(); set = S; slides = S.slides; cur = -1; drawBars(); }
     go(n, true);
   };
@@ -635,6 +642,15 @@
     else { adopt(SETS.main, HUB); runSteps(outer); count(outer); }
     media(slides[cur], true); warm(slides[cur + 1]); busy = false; setTimeout(park, 420, cur);
   }
+  // the next slide of another deck pushes in like any next slide; both walls travel with their slides
+  async function cross(S, n) {
+    const from = slides[cur]; if (!from || busy) return;
+    if (STILL) return jump(S, n);
+    from.el.classList.add('walled'); S.slides[n].el.classList.add('walled');
+    set = S; slides = S.slides; cur = -1; goal = n; drawBars();
+    await push(n, 1, 0, from);
+    from.el.classList.remove('show', 'on', 'bye', 'walled'); media(from, false); settle(from); S.slides[n].el.classList.remove('walled');
+  }
   const open = name => { if (set === SETS.main && SETS[name]) travel(SETS[name], 0, true); };
   const home = () => { if (set !== SETS.main) travel(SETS.main, HUB, false); };
   const parse = h => {
@@ -642,14 +658,130 @@
     return [S, m ? Math.max(0, Math.min(S.slides.length - 1, m[2] - 1)) : 0];
   };
 
+  /* ---------- the last slide: the people at today's meeting ----------
+     Whoever goes to a meeting opens the deck with ?by=their-id (two people: ?by=mohit,kamal), or presses P and ticks
+     their names. The laptop or phone remembers it. Each card has a code that saves the person into the client's phone. */
+  const TEAM = D.team || [], LAST = SETS.main.slides[SETS.main.slides.length - 1], KEY = 'imgGroupDeck.by';
+  const known = ids => ids.split(/[\s,+]+/).map(x => x.trim().toLowerCase()).filter((x, i, a) => x && a.indexOf(x) === i && TEAM.some(p => p.id === x));
+  const chosen = () => { const q = new URLSearchParams(location.search).get('by'); if (q !== null) return known(q); try { return known(localStorage.getItem(KEY) || ''); } catch { return []; } };
+  const face = p => `<span class="face">${p.photo ? `<img src="${p.photo}" alt="">` : p.name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase()}</span>`;
+  // each person is an ID badge on a lanyard: photo, name, number, email, website, and a code that saves the contact
+  const logos = `<div class="tc-logos">${D.companies.map(c => `<img class="${c.id}" src="${c.logo}" alt="${c.name}">`).join('')}</div>`;
+  const lanyard = `<i class="strap l" aria-hidden="true"><b>${'IMG GROUP '.repeat(14)}</b></i><i class="strap r" aria-hidden="true"><b>${'IMG GROUP '.repeat(14)}</b></i><i class="hook" aria-hidden="true"></i>`;
+  const badge = (inner, i, cls = '') => `<div class="tcard${cls}" style="--n:${i}">${lanyard}<div class="tpaper"><i class="slot"></i>
+      <div class="tb-head"><strong>IMG Group</strong><small>of Companies</small></div>${inner}${logos}</div></div>`;
+  const pcard = (p, i) => {
+    const web = p.web || D.web, mail = p.mail, vc = contactOf(p, D);
+    return badge(`${face(p)}<div class="tb-name"><strong>${p.name}</strong>${p.designation ? `<em>${p.designation}</em>` : ''}</div>
+      <div class="tc-ways"><a href="${tel(p.phone)}">${I('call')}${p.phone}</a>${mail ? `<a href="mailto:${mail}">${I('mail')}${mail}</a>` : ''}<a href="https://${web}" target="_blank" rel="noopener">${I('globe')}${web}</a></div>
+      <a class="tc-qr" data-id="${p.id}" href="data:text/vcard;charset=utf-8,${encodeURIComponent(vc)}" download="${p.name}.vcf" title="Save ${p.name} in your phone">${QR.svg(QR.make(vc, 'L'))}<span>${I('user')}<b class="scan">Scan to save</b><b class="tap">Tap to save</b></span></a>`, i);
+  };
+  // nobody picked: a visitor pass with the office address and a code for directions
+  const visit = () => badge(`<span class="face">${I('pin')}</span><div class="tb-name"><strong>Visit us</strong><em>Visitor pass</em></div>
+      <div class="tc-ways"><a href="${D.office.map}" target="_blank" rel="noopener">${I('pin')}<span>${D.office.lines.join('<br>')}</span></a><a>${I('clock')}${D.office.hours}</a></div>
+      <a class="tc-qr" href="${D.office.map}" target="_blank" rel="noopener">${QR.svg(QR.make(D.office.map))}<span>${I('pin')}<b>Scan for directions</b></span></a>`, 0, ' home');
+  const drawTeam = () => {
+    const ids = chosen(), ppl = ids.map(id => TEAM.find(p => p.id === id)), n = ppl.length, box = $('[data-team]', LAST.el);
+    box.dataset.n = LAST.el.dataset.n = Math.min(n, 6);
+    box.innerHTML = `<div class="trow">${n ? ppl.map(pcard).join('') : visit()}</div>`;
+    $('[data-team-office]', LAST.el).innerHTML = n && n < 3 ? `<a class="toffice" href="${D.office.map}" target="_blank" rel="noopener">${I('pin')}<span>${D.office.lines.join(', ')}</span><em>${I('clock')}${D.office.hours}</em></a>` : '';
+    $('[data-team-sub]', LAST.el).textContent = !n ? 'Come and meet the team, or scan the code for directions.' : n === 1 ? 'Scan the code with your phone camera to save my number.' : 'Scan a code with your phone camera to save our numbers.';
+    LAST.parts = partsOf(LAST.el);
+    fitTeam(); ppl.forEach(online);
+  };
+  // the biggest badge size that fits: try every number of badges per row, keep the one that leaves them largest
+  const fitTeam = () => {
+    const box = $('[data-team]', LAST.el), row = box && $('.trow', box), cards = row ? $$('.tcard', row) : [];
+    if (!cards.length) return;
+    box.style.setProperty('--z', 1); row.style.maxWidth = ''; row.style.paddingTop = '';
+    const tall = document.body.classList.contains('tall'), say = $('.pk-say', LAST.el), n = cards.length;
+    const h0 = Math.max(...cards.map(c => c.offsetHeight)), w0 = 380, hang = 96, cg = 40, rg = 66;
+    const W = box.clientWidth, H = (tall ? say.offsetTop - 30 : box.clientHeight) - hang;
+    if (!h0 || !W) return;
+    let best = { z: 0, c: 1 };
+    for (let c = 1; c <= n; c++) {
+      const r = Math.ceil(n / c), z = Math.min((W - (c - 1) * cg) / (c * w0), (H - (r - 1) * rg) / (r * h0), tall ? 1.3 : 1);
+      if (z > best.z + 0.004) best = { z, c };
+    }
+    const z = Math.floor(best.z * 1000) / 1000 - 0.002, r = Math.ceil(n / best.c);
+    box.style.setProperty('--z', z);
+    row.style.maxWidth = Math.ceil(best.c * w0 * z + (best.c - 1) * cg + 4) + 'px';
+    // spare height goes into a longer lanyard, so the badges hang in the middle instead of at the top
+    row.style.paddingTop = Math.round(hang + Math.max(0, H - r * h0 * z - (r - 1) * rg) * 0.55) + 'px';
+    cards.forEach((c, i) => c.classList.toggle('low', i >= best.c)); // a lower row: its lanyard runs up behind the badge above
+  };
+  addEventListener('resize', () => requestAnimationFrame(fitTeam));
+  if (document.fonts) document.fonts.ready.then(fitTeam);
+  /* The code always carries the contact itself (name, number, email), so a scan adds it at once, with or without
+     internet. Online, a tap on a phone opens team/<id>.vcf instead: the same contact with the photo. Only when that
+     file matches content.js; otherwise the tap saves the card without the photo. */
+  const LOCAL = !/^https?:$/.test(location.protocol) || /^(localhost|127(\.\d+){3}|\[::1\])$/.test(location.hostname);
+  const bare = t => t.replace(/\r\n/g, '\n').replace(/\nPHOTO[^]*?(?=\nEND:VCARD)/, '').trim();
+  const online = p => {
+    if (LOCAL) return;
+    const url = new URL(`team/${p.id}.vcf`, location.href).href;
+    fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.text() : '')).then(t => {
+      const a = $(`.tc-qr[data-id="${p.id}"]`, LAST.el);
+      if (!a || bare(t) !== bare(contactOf(p, D))) return;
+      a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('download');
+    }).catch(() => { /* offline: the code already holds the contact */ });
+  };
+  // A badge's code is small for a phone held a step away, so a click or tap on it shows it large, with a button that
+  // saves the contact on the device showing the deck (for a client looking at the deck on their own phone).
+  const big = document.createElement('div');
+  big.id = 'qrbig'; big.hidden = true; big.setAttribute('role', 'dialog'); big.setAttribute('aria-modal', 'true'); big.setAttribute('aria-labelledby', 'qrbigT');
+  document.body.append(big);
+  let bigFrom = null;
+  const openBig = a => {
+    const p = TEAM.find(x => x.id === a.dataset.id); bigFrom = a;
+    big.innerHTML = `<div class="qb-box">${$('svg.qr', a).outerHTML}<div class="qb-say"><strong id="qrbigT">${p ? p.name : 'Visit us'}</strong>
+      <span>${p ? 'Point a phone camera here to save the contact.' : 'Point a phone camera here for directions.'}</span></div>
+      <a class="qb-save" href="${a.href}"${a.hasAttribute('download') ? ` download="${a.getAttribute('download')}"` : ' target="_blank" rel="noopener"'}>${p ? `${I('user')}Save to this phone` : `${I('pin')}Open in Google Maps`}</a>
+      <button type="button" class="qb-x" aria-label="Close">${I('close')}</button></div>`;
+    big.hidden = false; $('.qb-x', big).focus();
+  };
+  const closeBig = () => { big.hidden = true; big.innerHTML = ''; if (bigFrom) bigFrom.focus({ preventScroll: true }); bigFrom = null; };
+  big.addEventListener('click', e => { if (e.target.closest('.qb-save')) setTimeout(closeBig, 300); else if (e.target === big || e.target.closest('.qb-x')) closeBig(); });
+  LAST.el.addEventListener('click', e => {
+    const a = e.target.closest('.tc-qr');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault(); openBig(a);
+  });
+  // the picker: P on the group deck, or the people button next to the slide controls on the last slide
+  const who = document.createElement('div');
+  who.id = 'who'; who.hidden = true; who.setAttribute('role', 'dialog'); who.setAttribute('aria-modal', 'true'); who.setAttribute('aria-labelledby', 'whoT');
+  who.innerHTML = `<form class="who-box" method="dialog"><h3 id="whoT">Who is at this meeting?</h3><p>Their cards show on the last slide. This laptop or phone remembers it.</p>
+    <div class="who-list">${TEAM.map(p => `<label><input type="checkbox" value="${p.id}">${face(p)}<b>${p.name}</b></label>`).join('')}</div>
+    <div class="who-btns"><button type="button" class="who-none">Clear</button><button type="submit" class="who-done">Done</button></div></form>`;
+  document.body.append(who);
+  const whoBtn = document.createElement('button');
+  whoBtn.id = 'whoBtn'; whoBtn.setAttribute('aria-label', 'Who is at this meeting?'); whoBtn.title = 'Who is at this meeting? (P)';
+  whoBtn.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>';
+  $('#full').before(whoBtn);
+  const openWho = () => { const ids = chosen(); $$('input', who).forEach(c => { c.checked = ids.includes(c.value); }); who.hidden = false; ($('input', who) || $('.who-done', who)).focus(); };
+  const closeWho = keep => {
+    if (keep) { const ids = $$('input:checked', who).map(c => c.value).join(','); try { localStorage.setItem(KEY, ids); } catch { /* private window: the link still works */ }
+      const u = new URL(location.href); if (ids) u.searchParams.set('by', ids); else u.searchParams.delete('by'); history.replaceState(null, '', u.pathname + u.search.replace(/%2C/gi, ',') + location.hash); drawTeam(); }
+    who.hidden = true; whoBtn.focus();
+  };
+  who.addEventListener('submit', e => { e.preventDefault(); closeWho(true); });
+  $('.who-none', who).onclick = () => $$('input', who).forEach(c => { c.checked = false; });
+  who.addEventListener('click', e => { if (e.target === who) closeWho(false); });
+  whoBtn.onclick = openWho;
+  { const q = new URLSearchParams(location.search).get('by'); if (q !== null) try { localStorage.setItem(KEY, known(q).join(',')); } catch { /* private window */ } }
+  drawTeam();
+
   /* ---------- controls ---------- */
   $('#next').onclick = () => step(1); $('#prev').onclick = () => step(-1); $('#home').onclick = () => home();
   const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   if (!document.documentElement.requestFullscreen) $('#full').remove(); else $('#full').onclick = full;
   addEventListener('keydown', e => {
+    if (!who.hidden) { if (e.key === 'Escape') { e.preventDefault(); closeWho(false); } return; }
+    if (!big.hidden) { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); closeBig(); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const onButton = e.target.closest?.('button,a'), key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (set === SETS.main && OPEN[key] && !e.shiftKey) { e.preventDefault(); open(OPEN[key]); return; }
+    if (set === SETS.main && key === 'p') { e.preventDefault(); openWho(); return; }
     if (key === 'Escape' && set !== SETS.main) { e.preventDefault(); home(); return; }
     const digit = /^(?:Digit|Numpad)(\d)$/.exec(e.code || ''), jump = e.shiftKey ? -1 : set.keys.indexOf(digit ? digit[1] : key.length === 1 ? key : '?');
     if (jump >= 0 && jump < slides.length) { e.preventDefault(); go(jump); return; }
@@ -684,7 +816,7 @@
     if (busy) { drop(slides[cur + g.dir]); return; }
     const n = cur + g.dir, to = slides[n], fast = -g.v * g.dir;
     if (to && e.type === 'pointerup' && (fast > .35 || (g.p > .22 && fast > -.2))) { goal = n; push(n, g.dir, g.p); return; }
-    if (!to && set !== SETS.main && e.type === 'pointerup' && g.dir < 0 && Math.abs(g.lx - g.x) > 120) { settle(slides[cur]); return home(); } // pulled past the first slide of a company deck
+    if (!to && set !== SETS.main && e.type === 'pointerup' && Math.abs(g.lx - g.x) > 120) { settle(slides[cur]); return g.dir < 0 ? home() : cross(SETS.main, HUB + 1); } // pulled past either end of a company deck
     busy = true; const p0 = g.p, x0 = g.dir ? (g.lx - g.x) * .16 : 0, t0 = performance.now(), from = slides[cur];
     await new Promise(done => { const f = t => {
       const q = 1 - out4((t - t0) / 380);
@@ -705,8 +837,8 @@
     step(e.clientX < innerWidth * .28 ? -1 : 1);
   }, true);
   let wheelAt = 0;
-  addEventListener('wheel', e => { const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (e.ctrlKey || Math.abs(d) < 18 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); step(d > 0 ? 1 : -1); }, { passive: true });
-  addEventListener('hashchange', () => { const [S, n] = parse(location.hash); if (S !== set) jump(S, n); else if (n !== cur) go(n); });
+  addEventListener('wheel', e => { if (!who.hidden || !big.hidden) return; const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (e.ctrlKey || Math.abs(d) < 18 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); step(d > 0 ? 1 : -1); }, { passive: true });
+  addEventListener('hashchange', () => { const [S, n] = parse(location.hash); want++; if (S !== set) jump(S, n); else if (n !== cur) go(n); });
   let idle; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2600); };
   ['pointermove', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, wake)); wake();
   document.addEventListener('visibilitychange', () => vids(slides[cur]).forEach(v => document.hidden ? v.pause() : v.play().catch(() => {})));

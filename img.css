@@ -279,3 +279,7 @@ body:not(.tall) .s-isoft .it{font-size:62px}
 /* small laptops: keep the "Built with" row clear of the slide controls */
 body:not(.tall) .shelf{top:252px}
 body:not(.tall) .stack{bottom:98px}
+/* last slide (v8): no business cards or buttons, the promise sits in the middle of the desk's empty side */
+body:not(.tall) .s-icontact .isay{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+body:not(.tall) .s-icontact .it{font-size:80px}
+body:not(.tall) .s-icontact .sub{font-size:27px;max-width:620px}

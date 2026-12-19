@@ -403,3 +403,12 @@ body:not(.tall) .s-qcrm .qt{font-size:60px}
 body:not(.tall) .s-qcontact .qt{font-size:90px}
 .tall .s-qcrm .qsay .qt{font-size:84px}
 .tall.short .s-qcrm .qsay .qt{font-size:76px}
+
+/* last slide (v8): no contact card or buttons, the Quto orb floats where the card was */
+.qhero{position:absolute;left:1030px;top:196px;width:460px}
+.qhero img{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(5,10,20,.26))}
+.on .qhero img{animation:hover 4.6s ease-in-out infinite alternate}
+.qhero:after{content:"";position:absolute;left:16%;right:16%;bottom:-66px;height:38px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,10,20,.2),rgba(5,10,20,0))}
+.tall .s-qcontact .qlogo{order:-2}
+.tall .qhero{order:-1;width:360px}
+.tall.short .qhero{width:270px}
